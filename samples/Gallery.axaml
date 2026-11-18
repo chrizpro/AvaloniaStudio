@@ -1,0 +1,20 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Width="480" Height="320">
+  <StackPanel Spacing="16" Margin="24">
+    <TextBlock Text="AvaloniaStudio design surface" FontSize="22" FontWeight="SemiBold"/>
+    <StackPanel Orientation="Horizontal" Spacing="8">
+      <Button Content="Primary" Classes="accent"/>
+      <Button Content="Secondary"/>
+      <Button Content="Disabled" IsEnabled="False"/>
+    </StackPanel>
+    <Border Background="#2E7D32" CornerRadius="8" Padding="16">
+      <StackPanel Spacing="4">
+        <TextBlock Text="Card title" Foreground="White" FontSize="16" FontWeight="SemiBold"/>
+        <TextBlock Text="Card body text goes here." Foreground="#E8F5E9"/>
+      </StackPanel>
+    </Border>
+    <Slider Minimum="0" Maximum="100" Value="40" Width="300" HorizontalAlignment="Left"/>
+    <CheckBox Content="Enable option" IsChecked="True"/>
+  </StackPanel>
+</UserControl>

@@ -1,0 +1,9 @@
+.gradle/
+build/
+out/
+*.iml
+.idea/
+.intellijPlatform/
+previewer/bin/
+previewer/obj/
+local.properties
