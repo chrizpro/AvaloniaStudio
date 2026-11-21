@@ -31,6 +31,22 @@ Host→client: `ready`, `frame {seq,width,height,payloadLength}`+PNG, `error {se
 - `dotnet build previewer -c Release` — build host alone.
 - `dotnet publish previewer -c Release -r win-x64 --self-contained false` — what Gradle runs; RID-specific to avoid ~550 MB of all-OS native libs. Revisit when supporting macOS/Linux.
 
+## Testing
+
+- The plugin is installed into the user's active IDE: build `RD-263.7307.258`
+  ("Rider 2026.3" config, Toolbox install at `C:\Rider 2025.3\JetBrains Rider 2025.3.0.3`),
+  at `%APPDATA%\JetBrains\Rider2026.3\plugins\AvaloniaStudio`. It loads cleanly
+  (verified in `Local\JetBrains\Rider2026.3\log\idea.log`).
+- Opening a single `.axaml` file via `rider64.exe <file>` uses **LightEdit**,
+  which does NOT invoke `fileEditorProvider`s — the Design tab only appears
+  for files inside a real project. Test by opening `samples/Gallery.axaml`
+  inside the project, or any `.axaml` in a real Avalonia project.
+- After installing a new build, restart Rider and check
+  `Local\JetBrains\Rider2026.3\log\idea.log` for `com.avaloniastudio` entries.
+- Diagnostic: the previewer extracts to
+  `%LOCALAPPDATA%\JetBrains\Rider2026.3\avalonia-studio\previewer\<version>\`
+  and spawns `dotnet AvaloniaStudio.Previewer.dll` per open Design tab.
+
 ## Gotchas
 
 - `gradle.properties` sets `org.gradle.java.home` to a local Corretto 17 because
