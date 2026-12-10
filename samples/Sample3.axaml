@@ -1,0 +1,10 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="AvaloniaStudio.Sample.Sample3">
+    <Grid RowDefinitions="*" ColumnDefinitions="*" >
+        <Canvas Width="1020" Height="756" Grid.Row="0" Grid.Column="0" >
+            <TextBox Watermark="Enter text" Canvas.Left="29" Canvas.Top="32" Name="NameInput" />
+            <TextBlock Text="{Binding Text, ElementName=NameInput}" Canvas.Left="60" Canvas.Top="96" />
+        </Canvas>
+    </Grid>
+</Window>

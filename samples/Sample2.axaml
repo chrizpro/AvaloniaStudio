@@ -1,0 +1,59 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="AvaloniaStudio.Sample.Sample2">
+    <Grid >
+        <Canvas Width="700" Height="600" Grid.Row="0" Grid.Column="0" >
+            <Rectangle Width="96" Height="60" Fill="CornflowerBlue" Canvas.Left="21" Canvas.Top="23" Name="AnimationTarget" >
+                <Rectangle.Styles>
+                    <Style Selector="Rectangle#AnimationTarget">
+                        <!-- AvaloniaStudio timeline -->
+                        <Style.Animations>
+                            <Animation Duration="00:00:01.000" FillMode="Forward">
+                                <KeyFrame KeyTime="00:00:00.000">
+                                    <Setter Property="TranslateTransform.X" Value="0" />
+                                </KeyFrame>
+                                <KeyFrame KeyTime="00:00:00.251">
+                                    <Setter Property="TranslateTransform.X" Value="573" />
+                                </KeyFrame>
+                                <KeyFrame KeyTime="00:00:00.500">
+                                    <Setter Property="TranslateTransform.X" Value="-14" />
+                                </KeyFrame>
+                                <KeyFrame KeyTime="00:00:00.750">
+                                    <Setter Property="TranslateTransform.X" Value="575" />
+                                </KeyFrame>
+                                <KeyFrame KeyTime="00:00:00.999">
+                                    <Setter Property="TranslateTransform.X" Value="-10" />
+                                </KeyFrame>
+                                <!-- AvaloniaStudio held value -->
+                                <KeyFrame KeyTime="00:00:01.000">
+                                    <Setter Property="TranslateTransform.X" Value="-10" />
+                                </KeyFrame>
+                            </Animation>
+                            <Animation Duration="00:00:01.000" FillMode="Forward">
+                                <KeyFrame KeyTime="00:00:00.000">
+                                    <Setter Property="TranslateTransform.Y" Value="0" />
+                                </KeyFrame>
+                                <KeyFrame KeyTime="00:00:00.251">
+                                    <Setter Property="TranslateTransform.Y" Value="508" />
+                                </KeyFrame>
+                                <KeyFrame KeyTime="00:00:00.500">
+                                    <Setter Property="TranslateTransform.Y" Value="511" />
+                                </KeyFrame>
+                                <KeyFrame KeyTime="00:00:00.750">
+                                    <Setter Property="TranslateTransform.Y" Value="-6" />
+                                </KeyFrame>
+                                <KeyFrame KeyTime="00:00:00.999">
+                                    <Setter Property="TranslateTransform.Y" Value="258" />
+                                </KeyFrame>
+                                <!-- AvaloniaStudio held value -->
+                                <KeyFrame KeyTime="00:00:01.000">
+                                    <Setter Property="TranslateTransform.Y" Value="258" />
+                                </KeyFrame>
+                            </Animation>
+                        </Style.Animations>
+                    </Style>
+                </Rectangle.Styles>
+            </Rectangle>
+        </Canvas>
+    </Grid>
+</Window>

@@ -1,0 +1,7 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="AvaloniaStudio.Sample.NestedGrids"
+             Width="620" Height="360">
+    <Canvas x:Name="ParentGrid" Background="#F1F4F9" Margin="16">
+    </Canvas>
+</UserControl>

@@ -1,0 +1,14 @@
+<Styles xmlns="https://github.com/avaloniaui">
+  <Design.PreviewWith>
+    <StackPanel Margin="24" Spacing="8">
+      <Button Content="Shared button style" />
+    </StackPanel>
+  </Design.PreviewWith>
+  <Style Selector="Button">
+    <Setter Property="BorderBrush" Value="SlateBlue" />
+    <Setter Property="BorderThickness" Value="2" />
+  </Style>
+  <Style Selector="Button:pointerover">
+    <Setter Property="BorderBrush" Value="DarkOrange" />
+  </Style>
+</Styles>

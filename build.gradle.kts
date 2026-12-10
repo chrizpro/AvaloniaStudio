@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "com.avaloniastudio"
-version = "0.0.1"
+version = "0.15.0"
 
 repositories {
     mavenCentral()
@@ -22,6 +22,21 @@ dependencies {
 kotlin {
     jvmToolchain(17)
 }
+
+val supportedPreviewerRids = setOf("win-x64", "osx-arm64", "linux-x64")
+val previewerRid = providers.gradleProperty("previewerRid").orElse(providers.provider {
+    val os = System.getProperty("os.name").lowercase()
+    val arch = System.getProperty("os.arch").lowercase()
+    val x64 = arch in setOf("amd64", "x86_64")
+    when {
+        os.startsWith("windows") && x64 -> "win-x64"
+        os.startsWith("mac") && arch in setOf("aarch64", "arm64") -> "osx-arm64"
+        os.startsWith("linux") && x64 -> "linux-x64"
+        else -> error("Unsupported previewer build host: $os/$arch. Choose -PpreviewerRid explicitly.")
+    }
+})
+val previewerOutput = layout.buildDirectory.dir(previewerRid.map { rid -> "previewer/$rid" })
+val pluginVersion = version.toString()
 
 intellijPlatform {
     pluginConfiguration {
@@ -46,23 +61,38 @@ intellijPlatform {
 }
 
 val publishPreviewer = tasks.register<Exec>("publishPreviewer") {
-    description = "Publishes the Avalonia headless previewer host into build/previewer"
-    // RID-specific publish: a portable publish copies every OS's native libs
-    // (~550 MB). For now ship win-x64 only; publish per-RID for cross-platform.
+    description = "Publishes the Avalonia previewer for the selected platform."
+    val rid = previewerRid.get()
+    require(rid in supportedPreviewerRids) { "Unsupported previewer RID: $rid" }
     commandLine(
         "dotnet", "publish", "previewer",
         "-c", "Release",
-        "-r", "win-x64",
+        "-r", rid,
         "--self-contained", "false",
-        "-o", layout.buildDirectory.dir("previewer").get().asFile.absolutePath
+        "-p:UseAppHost=false",
+        "-o", previewerOutput.get().asFile.absolutePath
     )
-    inputs.dir("previewer")
-    outputs.dir(layout.buildDirectory.dir("previewer"))
+    inputs.files(fileTree("previewer") {
+        include("**/*.cs", "*.csproj")
+        exclude("bin/**", "obj/**")
+    })
+    outputs.dir(previewerOutput)
 }
 
 tasks.named<Copy>("processResources") {
     dependsOn(publishPreviewer)
-    from(layout.buildDirectory.dir("previewer")) {
-        into("previewer")
+    from(previewerOutput) {
+        into("previewer/${previewerRid.get()}")
     }
+}
+
+tasks.named<Zip>("buildPlugin") {
+    archiveFileName.set(previewerRid.map { "AvaloniaStudio-$pluginVersion-$it.zip" })
+}
+
+tasks.register<JavaExec>("designerSmoke") {
+    dependsOn(tasks.testClasses)
+    classpath = sourceSets.test.get().runtimeClasspath
+    classpath(fileTree(intellijPlatform.platformPath.resolve("lib").toFile()) { include("*.jar") })
+    mainClass.set("com.avaloniastudio.DesignerSmoke")
 }

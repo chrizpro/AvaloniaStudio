@@ -9,6 +9,7 @@ namespace AvaloniaStudio.Previewer;
 /// </summary>
 public static class Protocol
 {
+    private static readonly JsonSerializerOptions JsonOptions = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
     public sealed record Message(JsonDocument Header, byte[]? Payload) : IDisposable
     {
         public void Dispose() => Header.Dispose();
@@ -43,7 +44,7 @@ public static class Protocol
 
     public static async Task WriteMessageAsync(Stream stream, object header, byte[]? payload, CancellationToken ct)
     {
-        var headerJson = JsonSerializer.SerializeToUtf8Bytes(header);
+        var headerJson = JsonSerializer.SerializeToUtf8Bytes(header, JsonOptions);
         var lenBuf = new byte[4];
         BinaryPrimitives.WriteUInt32LittleEndian(lenBuf, (uint)headerJson.Length);
         await stream.WriteAsync(lenBuf, ct);

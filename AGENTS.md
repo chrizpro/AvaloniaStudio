@@ -1,13 +1,13 @@
 # AvaloniaStudio
 
-A JetBrains Rider plugin that renders a live WYSIWYG preview of Avalonia
-AXAML files in a "Design" file-editor tab. Rendering is done by a real
+A JetBrains Rider plugin with a split AXAML source editor and live WYSIWYG
+preview, plus docked Controls and Properties tool windows. Rendering is done by a real
 headless Avalonia process (Skia), streamed to the plugin as PNG frames.
 
 ## Layout
 
 - `src/main/kotlin/com/avaloniastudio/` — IntelliJ plugin (Kotlin).
-  - `AvaloniaDesignEditorProvider` / `AvaloniaDesignEditor` — the Design tab on `.axaml`/`.paml` files.
+  - `AvaloniaDesignEditorProvider` / `AvaloniaDesignEditor` — the split editor on `.axaml`/`.paml` files.
   - `preview/` — TCP protocol, host-process lifecycle, on-disk extraction of the bundled previewer.
   - `ui/DesignSurfacePanel` — canvas that paints frames.
 - `previewer/` — .NET 8 console app (`AvaloniaStudio.Previewer`).
@@ -20,18 +20,26 @@ headless Avalonia process (Skia), streamed to the plugin as PNG frames.
 
 TCP on 127.0.0.1, ephemeral port. Host prints `PORT:<n>` on stdout at startup.
 Messages: `[u32 LE headerLen][UTF-8 JSON header][payload?]`.
-Client→host: `render {seq,xaml,width,height,scale}`, `ping`, `shutdown`.
-Host→client: `ready`, `frame {seq,width,height,payloadLength}`+PNG, `error {seq,message,detail}`, `fatal`.
+Client→host: `render {seq,xaml,width,height,scale,designTargets?,timelineSample?,projectFile?,previewTab?,lazyTimelineProperties?,forceReload?}`, `inspectTimeline {frame,start}`, `ping`, `shutdown`.
+Host→client: `ready`, `frame {seq,width,height,targets,payloadLength}`+PNG, `timelineProperties {frame,start,properties}`, `error {seq,message,detail}`, `fatal`.
+With `lazyTimelineProperties`, the editor fetches animation properties for the selected target using the current frame sequence.
+Targets pair logical preview bounds with UTF-16 offsets into the original AXAML. The `canDrop` flag identifies containers that accept insertions.
 `preview/PreviewProtocol.kt` mirrors `previewer/Protocol.cs` — keep in sync.
 
 ## Build
 
-- `./gradlew buildPlugin` — builds plugin + publishes previewer into the jar → `build/distributions/AvaloniaStudio-<ver>.zip`.
+- `./gradlew buildPlugin` — builds the plugin and publishes the selected RID's previewer → `build/distributions/AvaloniaStudio-<ver>-<rid>.zip`.
 - `./gradlew runIde` — launches a sandboxed Rider 2025.3 with the plugin.
 - `dotnet build previewer -c Release` — build host alone.
-- `dotnet publish previewer -c Release -r win-x64 --self-contained false` — what Gradle runs; RID-specific to avoid ~550 MB of all-OS native libs. Revisit when supporting macOS/Linux.
+- Use `-PpreviewerRid=win-x64`, `osx-arm64`, or `linux-x64` to package for a specific platform. The package requires a compatible .NET 8 runtime.
+- `./gradlew designerSmoke` — runs the in-process editing and layout regression checks.
+- With Pillow installed, run `python tests/preview_smoke.py build/previewer/<rid>/AvaloniaStudio.Previewer.dll` for headless render and recovery checks.
 
 ## Testing
+
+- Open `samples/AvaloniaStudio.Sample.csproj` in Rider, then open `MainWindow.axaml` in **Split** mode.
+  Drag controls from **Avalonia Controls** onto the StackPanel or Canvas and watch the AXAML update.
+  Click a control, then edit a property in **Avalonia Properties**. Fields apply as you type (after a short pause) and on Enter or focus loss; one field's edits merge into a single undo step.
 
 - The plugin is installed into the user's active IDE: build `RD-263.7307.258`
   ("Rider 2026.3" config, Toolbox install at `C:\Rider 2025.3\JetBrains Rider 2025.3.0.3`),
@@ -41,8 +49,9 @@ Host→client: `ready`, `frame {seq,width,height,payloadLength}`+PNG, `error {se
   which does NOT invoke `fileEditorProvider`s — the Design tab only appears
   for files inside a real project. Test by opening `samples/Gallery.axaml`
   inside the project, or any `.axaml` in a real Avalonia project.
-- After installing a new build, restart Rider and check
-  `Local\JetBrains\Rider2026.3\log\idea.log` for `com.avaloniastudio` entries.
+- After a plugin change the user will verify, restart or reload the Rider demo
+  with the new build, reopen the sample, and confirm the plugin version and
+  preview render in that instance's `idea.log` before handing it back.
 - Diagnostic: the previewer extracts to
   `%LOCALAPPDATA%\JetBrains\Rider2026.3\avalonia-studio\previewer\<version>\`
   and spawns `dotnet AvaloniaStudio.Previewer.dll` per open Design tab.

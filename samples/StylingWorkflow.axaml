@@ -1,0 +1,33 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sample="using:AvaloniaStudio.Sample"
+             x:DataType="sample:DesignCatalog">
+  <Design.DataContext><sample:DesignCatalog /></Design.DataContext>
+  <UserControl.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light"><SolidColorBrush x:Key="CardBrush" Color="#D6E8FC" /></ResourceDictionary>
+        <ResourceDictionary x:Key="Dark"><SolidColorBrush x:Key="CardBrush" Color="#273F6F" /></ResourceDictionary>
+        <ResourceDictionary x:Key="{x:Static sample:DesignThemes.HighContrast}"><SolidColorBrush x:Key="CardBrush" Color="#FFFF42" /></ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </UserControl.Resources>
+  <UserControl.Styles>
+    <Style Selector="Button:pointerover">
+      <Setter Property="BorderBrush" Value="Orange" />
+      <Setter Property="BorderThickness" Value="3" />
+    </Style>
+    <Style Selector="Button.primary">
+      <Setter Property="BorderBrush" Value="CornflowerBlue" />
+      <Setter Property="BorderThickness" Value="3" />
+    </Style>
+  </UserControl.Styles>
+  <StackPanel Width="340" Spacing="12">
+    <Border Padding="16" Background="{DynamicResource CardBrush}">
+      <TextBlock Text="Design tokens and states" Foreground="Black" FontSize="22" />
+    </Border>
+    <TextBox Name="NameBox" Text="Catalog" />
+    <Button Content="Preview button states" />
+    <TextBlock Text="{Binding Text, ElementName=NameBox}" />
+  </StackPanel>
+</UserControl>

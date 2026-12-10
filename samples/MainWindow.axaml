@@ -1,0 +1,13 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="AvaloniaStudio.Sample.MainWindow"
+        Title="AvaloniaStudio Sample" Width="680" Height="420"
+        Background="#F3F6FA" RequestedThemeVariant="Light">
+    <Grid Margin="24" RowDefinitions="Auto,*" RowSpacing="18">
+        <Grid MinWidth="96" MinHeight="48" />
+        <Grid MinWidth="96" MinHeight="48" >
+            <Button Content="Button" />
+            <Button Content="Button" />
+        </Grid>
+    </Grid>
+</Window>

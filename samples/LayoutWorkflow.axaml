@@ -1,0 +1,47 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="AvaloniaStudio.Sample.LayoutWorkflow"
+             Design.Width="780" Design.Height="500">
+    <Grid Margin="24" ColumnDefinitions="*,*,*,318" ColumnSpacing="18">
+        <Border Padding="16" CornerRadius="8" Background="#EAF0FA">
+            <StackPanel Spacing="10">
+                <TextBox PlaceholderText="Display name" />
+                <Button Content="Button" Margin="126.7,0,0,0" />
+                <TextBox Watermark="Enter text" />
+                <TextBox Watermark="Enter text" />
+                <TextBox Watermark="Enter text" />
+                <TextBox Watermark="Enter text" />
+                <TextBox Watermark="Enter text" />
+                <ComboBox SelectedIndex="0">
+                    <ComboBoxItem Content="Personal" />
+                    <ComboBoxItem Content="Work" />
+                </ComboBox>
+                <TabControl>
+                    <TabItem Header="Details">
+                        <Grid RowDefinitions="Auto,*" ColumnDefinitions="*,*"
+                              RowSpacing="8" ColumnSpacing="8">
+                            <Button Content="Edit" />
+                            <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Text="Account details" />
+                        </Grid>
+                    </TabItem>
+                    <TabItem Header="Notes">
+                        <TextBox AcceptsReturn="True" PlaceholderText="Add a note" />
+                    </TabItem>
+                </TabControl>
+            </StackPanel>
+        </Border>
+        <Border Grid.Column="1" Padding="16" CornerRadius="8" Background="#F1F4F9">
+            <Grid RowDefinitions="Auto,*,*" RowSpacing="10">
+                <TextBlock Text="Canvas layout" FontSize="20" FontWeight="SemiBold" />
+                <Canvas Grid.Row="1" Background="White">
+                    <Rectangle Name="BlueCard" Width="85" Height="52" Canvas.Left="19.4" Canvas.Top="131.6"
+                               RadiusX="6" RadiusY="6" Fill="#315BCB" />
+                    <Rectangle Name="GreenCard" Width="76" Height="46" Canvas.Left="249" Canvas.Top="85.9"
+                               RadiusX="6" RadiusY="6" Fill="#29856C" />
+                    <Rectangle Name="AmberCard" Width="65" Height="45" Canvas.Right="24.9" Canvas.Top="191.4"
+                               RadiusX="6" RadiusY="6" Fill="#C88B31" />
+                </Canvas>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

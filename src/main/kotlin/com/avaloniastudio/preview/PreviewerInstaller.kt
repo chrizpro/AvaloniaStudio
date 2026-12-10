@@ -6,6 +6,7 @@ import com.intellij.openapi.diagnostic.thisLogger
 import com.intellij.openapi.extensions.PluginId
 import java.nio.file.Files
 import java.nio.file.Path
+import java.nio.file.StandardCopyOption
 import java.util.zip.ZipFile
 import kotlin.io.path.createDirectories
 import kotlin.io.path.exists
@@ -37,13 +38,14 @@ object PreviewerInstaller {
             ?: error("AvaloniaStudio plugin descriptor not found")
         val version = plugin.version
 
-        val target = Path.of(PathManager.getSystemPath(), "avalonia-studio", "previewer", version)
+        val rid = previewerRid()
+        val target = Path.of(PathManager.getSystemPath(), "avalonia-studio", "previewer", version, rid)
         val stamp = target.resolve(STAMP_FILE)
 
         if (!stamp.exists() || stamp.readText().trim() != version || !target.resolve(MARKER).exists()) {
             thisLogger().info("Extracting Avalonia previewer $version to $target")
             target.createDirectories()
-            extract(plugin.pluginPath, target)
+            extract(plugin.pluginPath, target, rid)
             stamp.writeText(version)
         }
 
@@ -51,14 +53,14 @@ object PreviewerInstaller {
         return target
     }
 
-    private fun extract(pluginPath: Path, target: Path) {
+    private fun extract(pluginPath: Path, target: Path, rid: String) {
         for (jar in candidateJars(pluginPath)) {
-            if (extractFromJar(jar, target)) {
+            if (extractFromJar(jar, target, rid)) {
                 check(target.resolve(MARKER).exists()) { "Previewer missing after extraction from $jar" }
                 return
             }
         }
-        error("Could not locate '$RESOURCE_DIR/$MARKER' in plugin at $pluginPath")
+        error("Install the AvaloniaStudio ZIP for $rid. This package does not contain that previewer.")
     }
 
     /** Jars that may contain the previewer resources, for jar- or directory-deployed plugins. */
@@ -77,22 +79,35 @@ object PreviewerInstaller {
         }
     }
 
-    private fun extractFromJar(jar: Path, target: Path): Boolean {
+    private fun extractFromJar(jar: Path, target: Path, rid: String): Boolean {
         return try {
             ZipFile(jar.toFile()).use { zip ->
-                if (zip.getEntry("$RESOURCE_DIR/$MARKER") == null) return false
-                val prefix = "$RESOURCE_DIR/"
+                val prefix = "$RESOURCE_DIR/$rid/"
+                if (zip.getEntry("$prefix$MARKER") == null) return false
                 for (entry in zip.entries()) {
                     if (entry.isDirectory || !entry.name.startsWith(prefix)) continue
-                    val dest = target.resolve(entry.name.removePrefix(prefix))
+                    val dest = target.resolve(entry.name.removePrefix(prefix)).normalize()
+                    check(dest.startsWith(target)) { "Invalid previewer resource path." }
                     dest.parent?.createDirectories()
-                    zip.getInputStream(entry).use { input -> Files.copy(input, dest) }
+                    zip.getInputStream(entry).use { input -> Files.copy(input, dest, StandardCopyOption.REPLACE_EXISTING) }
                 }
                 true
             }
         } catch (e: Exception) {
             thisLogger().warn("Failed to read $jar for previewer extraction", e)
             false
+        }
+    }
+
+    private fun previewerRid(): String {
+        val os = System.getProperty("os.name").lowercase()
+        val arch = System.getProperty("os.arch").lowercase()
+        val x64 = arch in setOf("amd64", "x86_64")
+        return when {
+            os.startsWith("windows") && x64 -> "win-x64"
+            os.startsWith("mac") && arch in setOf("aarch64", "arm64") -> "osx-arm64"
+            os.startsWith("linux") && x64 -> "linux-x64"
+            else -> error("The Avalonia previewer does not support $os/$arch.")
         }
     }
 }

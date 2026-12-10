@@ -1,0 +1,34 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="AvaloniaStudio.Sample.TimelineDemo" Width="520" Height="280">
+    <StackPanel Margin="24" Spacing="12">
+        <TextBlock Text="Animation preview" FontSize="21" FontWeight="SemiBold" />
+        <TextBlock Text="Select AnimatedCard, then open Keyframes or Visual States." />
+        <Canvas Height="150" Background="#EAF0FA">
+            <Border x:Name="AnimatedCard" Canvas.Left="24" Canvas.Top="46"
+                    Width="118" Height="56" CornerRadius="10" Background="#315BCB">
+                <!-- AvaloniaStudio visual-states v1:eyJzdGF0ZXMiOlt7Im5hbWUiOiJSZXN0IiwidmFsdWVzIjp7IkNhbnZhcy5MZWZ0IjoiMjQiLCJCYWNrZ3JvdW5kIjoiIzMxNUJDQiJ9fSx7Im5hbWUiOiJGb2N1c2VkIiwidmFsdWVzIjp7IkNhbnZhcy5MZWZ0IjoiMjI1IiwiQmFja2dyb3VuZCI6IiMxNjk2NkYifX1dLCJ0cmFuc2l0aW9ucyI6W3siZnJvbSI6IlJlc3QiLCJ0byI6IkZvY3VzZWQiLCJkdXJhdGlvbiI6ODAwLCJlYXNpbmciOiJFQVNFX0lOX09VVCJ9XX0= -->
+                <Border.Styles>
+                    <Style Selector="Border#AnimatedCard">
+                        <!-- AvaloniaStudio timeline -->
+                        <Style.Animations>
+                            <Animation Duration="00:00:01.200" FillMode="Forward">
+                                <Animation.Easing>
+                                    <SplineEasing X1="0.42" Y1="0" X2="0.58" Y2="1" />
+                                </Animation.Easing>
+                                <KeyFrame Cue="0%">
+                                    <Setter Property="(Canvas.Left)" Value="24" />
+                                </KeyFrame>
+                                <KeyFrame Cue="100%">
+                                    <Setter Property="(Canvas.Left)" Value="330" />
+                                </KeyFrame>
+                            </Animation>
+                        </Style.Animations>
+                    </Style>
+                </Border.Styles>
+                <TextBlock Text="Animated card" Foreground="White"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+        </Canvas>
+    </StackPanel>
+</UserControl>

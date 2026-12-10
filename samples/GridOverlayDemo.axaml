@@ -1,0 +1,55 @@
+<UserControl xmlns="https://github.com/avaloniaui" Width="800" Height="360">
+  <Grid Name="OuterGrid" Margin="20" RowDefinitions="Auto,*" ColumnDefinitions="160,*,*"
+        RowSpacing="12" ColumnSpacing="16">
+    <TextBlock Grid.ColumnSpan="2" Text="Nested Grid preview" FontSize="24" />
+    <Border Grid.Row="1" Background="#E9EDF6" Padding="12" CornerRadius="8">
+      <StackPanel Spacing="8">
+        <TextBlock Text="Sidebar" FontWeight="SemiBold" />
+        <Button Content="Overview" />
+        <Button Content="Reports" />
+      </StackPanel>
+    </Border>
+    <Grid Grid.Row="1" Grid.Column="1" Name="ContentGrid" RowDefinitions="Auto,*,2*"
+          ColumnDefinitions="*,2*" RowSpacing="8" ColumnSpacing="8">
+      <TextBlock Grid.ColumnSpan="2" Text="Content" FontSize="18" />
+      <Border Grid.Row="1" Background="#DBE8FA" CornerRadius="6" />
+      <Border Grid.Row="1" Grid.Column="1" Background="#DDF1E5" CornerRadius="6" />
+      <Border Grid.Row="2" Grid.ColumnSpan="2" Background="#F9EACB" CornerRadius="6" />
+    </Grid>
+    <Canvas Width="200" Height="120" Grid.Row="1" Grid.Column="2" Margin="0,1,0,0" VerticalAlignment="Top" HorizontalAlignment="Center" >
+      <Rectangle Width="96" Height="60" Fill="#4BFF7B" Canvas.Left="68" Canvas.Top="80" Name="AnimationTarget" >
+        <Rectangle.Styles>
+          <Style Selector="Rectangle#AnimationTarget">
+            <!-- AvaloniaStudio timeline -->
+            <Style.Animations>
+              <Animation Duration="00:00:01.000" FillMode="Forward">
+                <KeyFrame KeyTime="00:00:00.000">
+                  <Setter Property="Fill" Value="#FF1EFF43" />
+                </KeyFrame>
+                <!-- AvaloniaStudio held value -->
+                <KeyFrame KeyTime="00:00:01.000">
+                  <Setter Property="Fill" Value="#FF1EFF43" />
+                </KeyFrame>
+              </Animation>
+              <Animation Duration="00:00:01.000" FillMode="Forward">
+                <Animation.Easing>
+                  <SplineEasing X1="0.0" Y1="0.0" X2="0.58" Y2="1.0" />
+                </Animation.Easing>
+                <KeyFrame KeyTime="00:00:00.000">
+                  <Setter Property="Opacity" Value="0" />
+                </KeyFrame>
+                <KeyFrame KeyTime="00:00:00.961" KeySpline="0.5,0.0,0.58,1.0">
+                  <Setter Property="Opacity" Value="1" />
+                </KeyFrame>
+                <!-- AvaloniaStudio held value -->
+                <KeyFrame KeyTime="00:00:01.000">
+                  <Setter Property="Opacity" Value="1" />
+                </KeyFrame>
+              </Animation>
+            </Style.Animations>
+          </Style>
+        </Rectangle.Styles>
+      </Rectangle>
+    </Canvas>
+  </Grid>
+</UserControl>
