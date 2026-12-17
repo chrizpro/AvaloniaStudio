@@ -10,3 +10,6 @@ previewer/obj/
 samples/bin/
 samples/obj/
 local.properties
+docs/node_modules/
+docs/.vitepress/cache/
+docs/.vitepress/dist/
