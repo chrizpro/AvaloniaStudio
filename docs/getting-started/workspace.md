@@ -2,6 +2,8 @@
 
 When you open an `.axaml` or `.paml` file in a project, AvaloniaStudio replaces the default single text pane with a unified design editor and three docked tool windows.
 
+![AvaloniaStudio Split Workspace with Layout Tree, Live Skia Canvas, AXAML, Properties, and Timeline](/images/hero-split-workspace.png)
+
 ## Editor Modes & Split Orientation
 
 Use the toggle buttons in the top-right corner of the editor toolbar to switch layouts:

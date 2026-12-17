@@ -4,6 +4,8 @@ The **Visual States** tab of the **Avalonia Timeline** tool window lets you desi
 
 ## Creating States & Poses
 
+![Visual States poses, transition scrubbing, and Keyframes Bezier easing](/images/timeline-and-visual-states.png)
+
 1. Open **Avalonia Timeline → Visual States** in Design or Split mode and select a control.
 2. Under **States**, click **Add…** to create a named state (names use letters, digits, and underscores, starting with a letter or underscore).
    - Use **Rename…** to rename a state (linked transitions update automatically).

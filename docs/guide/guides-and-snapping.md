@@ -2,6 +2,8 @@
 
 Use the **Guides ▾** menu in the top-left editor toolbar to toggle visual layout aids on the design canvas. Guides operate in logical Avalonia coordinates and scale smoothly as you zoom.
 
+![Guides menu with Rulers, Show all Grid layouts, Dot Grid, Drag Measurements, and Shift-snapped Alignment Guides](/images/canvas-guides-and-grids.png)
+
 ## Guides Menu Options
 
 | Option | Default | What it displays |

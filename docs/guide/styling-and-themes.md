@@ -2,6 +2,8 @@
 
 AvaloniaStudio renders declarative project resources and local AXAML style includes directly in the live preview, and gives you visual tools to test themes, inspect style origins, edit shared styles, and reuse design tokens.
 
+![Live Light and Dark Theme Preview alongside Design Tokens and Style Source Inspection](/images/themes-and-tokens.png)
+
 ## Previewing Theme Variants
 
 Use the **Theme Picker** dropdown in the top-right editor toolbar to test how your view responds to `ThemeDictionaries` and theme resources:

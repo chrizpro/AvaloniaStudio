@@ -9,6 +9,8 @@ AvaloniaStudio is a WYSIWYG AXAML designer plugin for **JetBrains Rider**. It pa
 
 Every edit made on the canvas, in the Layout Tree, or in the docked tool windows writes clean AXAML directly to your open file and integrates with Rider's standard Undo/Redo history.
 
+![AvaloniaStudio WYSIWYG Split Editor in JetBrains Rider](/images/hero-split-workspace.png)
+
 ## Where to Start
 
 | If you want to… | Read this guide |

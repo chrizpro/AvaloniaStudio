@@ -65,6 +65,8 @@ Every view root (`Window`, `UserControl`, etc.) exposes three resize grips along
 
 ## Floating Layout Tools (`Layout ▾`)
 
+![Floating Layout menu, measured Grid overlays, and Shift-snapped alignment guides on the design canvas](/images/canvas-guides-and-grids.png)
+
 When you select a control, a compact **`Layout ▾`** pill appears just below (or above) the selection outline. Click it — or press **`L`** while the canvas is focused — to switch canvas interaction modes or quickly set alignment:
 
 | Mode | What it lets you do directly on the canvas |

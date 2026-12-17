@@ -2,6 +2,8 @@
 
 The **Keyframes** tab of the **Avalonia Timeline** tool window (bottom dock) lets you author, scrub, ease, play back, and interactively record native Avalonia `<Style.Animations>` directly in AXAML.
 
+![Keyframe Timeline Recording, Cubic Bezier Easing Curve, and Visual States](/images/timeline-and-visual-states.png)
+
 ## How Timeline Animations Are Stored
 
 Timeline tracks are stored as standard Avalonia `<Style.Animations>` inside your AXAML markup (targeting `ControlType#Name`, marked with an `<!-- AvaloniaStudio timeline -->` comment).

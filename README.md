@@ -12,6 +12,8 @@ Design Avalonia UI views visually inside Rider with a real headless Skia rendere
 
 > **Full documentation:** Read the [AvaloniaStudio WYSIWYG User Guide](https://chrizpro.github.io/AvaloniaStudio/) for step-by-step workflows, shortcuts, and troubleshooting.
 
+![AvaloniaStudio WYSIWYG Split Editor in JetBrains Rider](docs/public/images/hero-split-workspace.png)
+
 ---
 
 ## Top Features
@@ -29,11 +31,15 @@ Design Avalonia UI views visually inside Rider with a real headless Skia rendere
 - **Smart Guides & Batch Canvas Alignment**: Rulers, dot grid, crosshair, live drag measurements, `Shift`-to-snap alignment guides, **Show all Grid layouts** (including nested Grids), and batch align / match size / distribute commands for `Canvas` siblings.
 - **Plain-AXAML Clipboard**: `Copy`, `Cut`, and `Paste` between the canvas, Layout Tree, and any text editor — with automatic unique renaming, free Grid cell placement, overlap offsetting on `Canvas`, and attached-property cleanup.
 
+![Canvas Guides, Measured Grid Overlays, and Floating Layout Tools](docs/public/images/canvas-guides-and-grids.png)
+
 ### 3. Live Properties Inspector, Design Tokens & Style Diagnostics
 - **Apply as you type**: Edits commit 250 ms after typing pauses (and on `Enter` or blur), keeping field focus while frames re-render and merging consecutive edits into a single Undo step.
 - **Full Avalonia coverage**: Searchable sections, `All properties` mode, 4-edge `Margin`/`Padding` editors, `Canvas` offsets (`Auto`), `Edit Grid Tracks…`, literal `ComboBox`/`ListBox` item editors (`Edit Items…`), and non-destructive `TabItem` preview (`Preview This Tab`).
 - **Themes & State Preview**: Test `Light`, `Dark`, and `HighContrast` `ThemeDictionaries` or force `:pointerover`, `:pressed`, `:disabled`, `:focus`, `:checked`, or custom `.class` styles on any control — with direct shared-style setter editing.
 - **Style Sources & Design Tokens**: Inspect effective vs. overridden setters and jump straight to `<Setter>` locations (`Go to Setter…`), or create and drag-and-drop brush tokens (`{DynamicResource ...}`) from the **Tokens** shelf.
+
+![Live Light and Dark Theme Preview, Design Tokens, and Style Source Inspection](docs/public/images/themes-and-tokens.png)
 
 ### 4. Design-Time Data, Visual Bindings & C# Event Wiring
 - **Live design-time data**: Loads compiled assemblies from your `.csproj` to render `Design.DataContext`, `Design.PreviewWith`, and `{CompiledBinding}` views — click any repeated `DataTemplate` item on the canvas to jump directly to its `<DataTemplate>` in AXAML.
@@ -44,6 +50,8 @@ Design Avalonia UI views visually inside Rider with a real headless Skia rendere
 - **Native `<Style.Animations>` Timeline**: Add animatable property tracks, scrub millisecond-precision keyframes on an interactive ruler, and sculpt whole-track or per-segment `KeySpline` cubic Bezier easing curves.
 - **Interactive `Record` Mode**: Arm recording across controls in a file, scrub to any timestamp, and drag/resize/rotate on the canvas or edit in Properties — changes automatically become keyframes (with auto `0 ms` base keys and `Translate`/`Scale`/`Rotate` channels on `Canvas` children).
 - **Visual States & Resource Export**: Author named UI poses and directed eased transitions, scrub or play them live with `Go to State`, store the graph cleanly in AXAML comments, and export ready-to-run Avalonia `ResourceDictionary` animations (`RunAsync`).
+
+![Keyframe Timeline Recording, Cubic Bezier Easing Curves, and Visual States](docs/public/images/timeline-and-visual-states.png)
 
 ### 6. Native SVG & Figma Node Import
 - **SVG to AXAML**: Drag `.svg` files straight onto the canvas or Layout Tree, or use **Tools → Convert SVG to AXAML…** to output an `Editable view` (`Viewbox` + `Path`s), `StreamGeometry`, `PathIcon`, or `DrawingImage`.
@@ -96,6 +104,7 @@ Open [`samples/AvaloniaStudio.Sample.csproj`](samples/AvaloniaStudio.Sample.cspr
 
 | Sample | Demonstrates |
 | --- | --- |
+| [`StudioDashboard.axaml`](samples/StudioDashboard.axaml) | Multi-panel dashboard with Light/Dark `ThemeDictionaries`, KPI cards, `ProgressBar`, `Slider`, `ToggleSwitch`, and nested `Grid` layouts |
 | [`MainWindow.axaml`](samples/MainWindow.axaml) | Starter view for drag-and-drop, live property edits, clipboard, and Undo |
 | [`LayoutWorkflow.axaml`](samples/LayoutWorkflow.axaml) | Responsive form, anchored Canvas siblings, Shift snapping, batch alignment, Grid tracks, `Edit Items…`, `Preview This Tab` |
 | [`StylingWorkflow.axaml`](samples/StylingWorkflow.axaml) | `Light`/`Dark`/`HighContrast` `ThemeDictionaries`, `:pointerover` & `.primary` state previews, Design Tokens, style origins |

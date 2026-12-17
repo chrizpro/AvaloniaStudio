@@ -1,0 +1,268 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Design.Width="860" Design.Height="540">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="AppSurfaceBrush" Color="#F4F6FA" />
+                    <SolidColorBrush x:Key="SidebarBrush" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="CardSurfaceBrush" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="CardBorderBrush" Color="#E2E8F0" />
+                    <SolidColorBrush x:Key="SubtleSurfaceBrush" Color="#EEF3FB" />
+                    <SolidColorBrush x:Key="PrimaryTextBrush" Color="#0F172A" />
+                    <SolidColorBrush x:Key="MutedTextBrush" Color="#64748B" />
+                    <SolidColorBrush x:Key="AccentBrush" Color="#2764D6" />
+                    <SolidColorBrush x:Key="AccentSoftBrush" Color="#E8F0FE" />
+                    <SolidColorBrush x:Key="SuccessBrush" Color="#15803D" />
+                    <SolidColorBrush x:Key="SuccessSoftBrush" Color="#DCFCE7" />
+                    <SolidColorBrush x:Key="WarningBrush" Color="#B45309" />
+                    <SolidColorBrush x:Key="WarningSoftBrush" Color="#FEF3C7" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="AppSurfaceBrush" Color="#151922" />
+                    <SolidColorBrush x:Key="SidebarBrush" Color="#1B202C" />
+                    <SolidColorBrush x:Key="CardSurfaceBrush" Color="#1E2432" />
+                    <SolidColorBrush x:Key="CardBorderBrush" Color="#2D3648" />
+                    <SolidColorBrush x:Key="SubtleSurfaceBrush" Color="#242C3D" />
+                    <SolidColorBrush x:Key="PrimaryTextBrush" Color="#F1F5F9" />
+                    <SolidColorBrush x:Key="MutedTextBrush" Color="#94A3B8" />
+                    <SolidColorBrush x:Key="AccentBrush" Color="#3B74F5" />
+                    <SolidColorBrush x:Key="AccentSoftBrush" Color="#223254" />
+                    <SolidColorBrush x:Key="SuccessBrush" Color="#4ADE80" />
+                    <SolidColorBrush x:Key="SuccessSoftBrush" Color="#173827" />
+                    <SolidColorBrush x:Key="WarningBrush" Color="#FBBF24" />
+                    <SolidColorBrush x:Key="WarningSoftBrush" Color="#3B2E16" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Border Background="{DynamicResource AppSurfaceBrush}">
+        <Grid ColumnDefinitions="208,*">
+            <!-- Left Navigation Rail -->
+            <Border Grid.Column="0"
+                    Background="{DynamicResource SidebarBrush}"
+                    BorderBrush="{DynamicResource CardBorderBrush}"
+                    BorderThickness="0,0,1,0"
+                    Padding="16,18">
+                <DockPanel LastChildFill="True">
+                    <StackPanel DockPanel.Dock="Top" Spacing="18">
+                        <!-- Brand Header -->
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <Border Width="30" Height="30" CornerRadius="8" Background="{DynamicResource AccentBrush}">
+                                <TextBlock Text="P" Foreground="White" FontWeight="Bold" FontSize="15"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Pulse Studio" FontWeight="SemiBold" FontSize="14"
+                                           Foreground="{DynamicResource PrimaryTextBrush}" />
+                                <TextBlock Text="v2.4 · Production" FontSize="11"
+                                           Foreground="{DynamicResource MutedTextBrush}" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- Nav Items -->
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="WORKSPACE" FontSize="10" FontWeight="SemiBold" Margin="8,4,0,4"
+                                       Foreground="{DynamicResource MutedTextBrush}" />
+                            <Border Background="{DynamicResource AccentSoftBrush}" CornerRadius="6" Padding="10,8">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <Ellipse Width="7" Height="7" Fill="{DynamicResource AccentBrush}" VerticalAlignment="Center" />
+                                    <TextBlock Text="Overview" FontSize="13" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource AccentBrush}" />
+                                </StackPanel>
+                            </Border>
+                            <Border CornerRadius="6" Padding="10,7">
+                                <TextBlock Text="Deployments" FontSize="13" Foreground="{DynamicResource MutedTextBrush}" />
+                            </Border>
+                            <Border CornerRadius="6" Padding="10,7">
+                                <TextBlock Text="Edge Clusters" FontSize="13" Foreground="{DynamicResource MutedTextBrush}" />
+                            </Border>
+                            <Border CornerRadius="6" Padding="10,7">
+                                <TextBlock Text="Telemetry" FontSize="13" Foreground="{DynamicResource MutedTextBrush}" />
+                            </Border>
+                            <Border CornerRadius="6" Padding="10,7">
+                                <TextBlock Text="Design Tokens" FontSize="13" Foreground="{DynamicResource MutedTextBrush}" />
+                            </Border>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- Bottom Status Card -->
+                    <Border DockPanel.Dock="Bottom" VerticalAlignment="Bottom"
+                            Background="{DynamicResource SubtleSurfaceBrush}"
+                            BorderBrush="{DynamicResource CardBorderBrush}"
+                            BorderThickness="1" CornerRadius="8" Padding="12">
+                        <StackPanel Spacing="6">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <Ellipse Width="8" Height="8" Fill="{DynamicResource SuccessBrush}" VerticalAlignment="Center" />
+                                <TextBlock Text="All systems healthy" FontSize="12" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource PrimaryTextBrush}" />
+                            </StackPanel>
+                            <TextBlock Text="us-east-1 · 24 nodes" FontSize="11"
+                                       Foreground="{DynamicResource MutedTextBrush}" />
+                            <ProgressBar Value="86" Maximum="100" MinWidth="0" Height="5" Margin="0,2,0,0" />
+                        </StackPanel>
+                    </Border>
+                </DockPanel>
+            </Border>
+
+            <!-- Main Content Area -->
+            <Grid Grid.Column="1" RowDefinitions="Auto,Auto,*" Margin="20,18,20,18" RowSpacing="16">
+                <!-- Header Toolbar -->
+                <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
+                    <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                        <TextBlock Text="Release Dashboard" FontSize="20" FontWeight="Bold"
+                                   Foreground="{DynamicResource PrimaryTextBrush}" />
+                        <TextBlock Text="Real-time cluster throughput and rollout health"
+                                   FontSize="12" Foreground="{DynamicResource MutedTextBrush}" />
+                    </StackPanel>
+                    <ComboBox Grid.Column="1" SelectedIndex="0" Width="130" VerticalAlignment="Center">
+                        <ComboBoxItem Content="Production" />
+                        <ComboBoxItem Content="Staging" />
+                        <ComboBoxItem Content="Canary" />
+                    </ComboBox>
+                    <Button x:Name="DeployButton" Grid.Column="2" Content="Deploy Release"
+                            Background="{DynamicResource AccentBrush}" Foreground="White"
+                            FontWeight="SemiBold" Padding="14,7" CornerRadius="6" VerticalAlignment="Center" />
+                </Grid>
+
+                <!-- KPI Metric Cards -->
+                <Grid Grid.Row="1" ColumnDefinitions="*,*,*" ColumnSpacing="12">
+                    <Border x:Name="NodesCard" Grid.Column="0"
+                            Background="{DynamicResource CardSurfaceBrush}"
+                            BorderBrush="{DynamicResource CardBorderBrush}"
+                            BorderThickness="1" CornerRadius="10" Padding="14,12">
+                        <StackPanel Spacing="6">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <TextBlock Text="Active Nodes" FontSize="12" Foreground="{DynamicResource MutedTextBrush}" />
+                                <Border Grid.Column="1" Background="{DynamicResource SuccessSoftBrush}" CornerRadius="10" Padding="7,2">
+                                    <TextBlock Text="+12%" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource SuccessBrush}" />
+                                </Border>
+                            </Grid>
+                            <TextBlock Text="24 / 24" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource PrimaryTextBrush}" />
+                            <TextBlock Text="Zero restarts in 14d" FontSize="11" Foreground="{DynamicResource MutedTextBrush}" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border x:Name="LatencyCard" Grid.Column="1"
+                            Background="{DynamicResource CardSurfaceBrush}"
+                            BorderBrush="{DynamicResource CardBorderBrush}"
+                            BorderThickness="1" CornerRadius="10" Padding="14,12">
+                        <StackPanel Spacing="6">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <TextBlock Text="P95 Latency" FontSize="12" Foreground="{DynamicResource MutedTextBrush}" />
+                                <Border Grid.Column="1" Background="{DynamicResource AccentSoftBrush}" CornerRadius="10" Padding="7,2">
+                                    <TextBlock Text="-3.2 ms" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource AccentBrush}" />
+                                </Border>
+                            </Grid>
+                            <TextBlock Text="18.4 ms" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource PrimaryTextBrush}" />
+                            <TextBlock Text="Target budget &lt; 25 ms" FontSize="11" Foreground="{DynamicResource MutedTextBrush}" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border x:Name="UptimeCard" Grid.Column="2"
+                            Background="{DynamicResource CardSurfaceBrush}"
+                            BorderBrush="{DynamicResource CardBorderBrush}"
+                            BorderThickness="1" CornerRadius="10" Padding="14,12">
+                        <StackPanel Spacing="6">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <TextBlock Text="Rollout Health" FontSize="12" Foreground="{DynamicResource MutedTextBrush}" />
+                                <Border Grid.Column="1" Background="{DynamicResource WarningSoftBrush}" CornerRadius="10" Padding="7,2">
+                                    <TextBlock Text="Canary" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource WarningBrush}" />
+                                </Border>
+                            </Grid>
+                            <TextBlock Text="99.94%" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource PrimaryTextBrush}" />
+                            <TextBlock Text="Build #482 verified" FontSize="11" Foreground="{DynamicResource MutedTextBrush}" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- Lower Split Panels -->
+                <Grid Grid.Row="2" ColumnDefinitions="1.25*,*" ColumnSpacing="12">
+                    <!-- Service Health & Traffic -->
+                    <Border Grid.Column="0"
+                            Background="{DynamicResource CardSurfaceBrush}"
+                            BorderBrush="{DynamicResource CardBorderBrush}"
+                            BorderThickness="1" CornerRadius="10" Padding="16,14">
+                        <StackPanel Spacing="12">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <TextBlock Text="Regional Capacity" FontSize="14" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource PrimaryTextBrush}" />
+                                <TextBlock Grid.Column="1" Text="Live · 2s" FontSize="11"
+                                           Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center" />
+                            </Grid>
+
+                            <StackPanel Spacing="4">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <TextBlock Text="US-East Gateway" FontSize="12" Foreground="{DynamicResource PrimaryTextBrush}" />
+                                    <TextBlock Grid.Column="1" Text="78%" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource MutedTextBrush}" />
+                                </Grid>
+                                <ProgressBar Value="78" Maximum="100" MinWidth="0" Height="7" />
+                            </StackPanel>
+
+                            <StackPanel Spacing="4">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <TextBlock Text="EU-Central Workers" FontSize="12" Foreground="{DynamicResource PrimaryTextBrush}" />
+                                    <TextBlock Grid.Column="1" Text="61%" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource MutedTextBrush}" />
+                                </Grid>
+                                <ProgressBar Value="61" Maximum="100" MinWidth="0" Height="7" />
+                            </StackPanel>
+
+                            <StackPanel Spacing="4">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <TextBlock Text="AP-South Cache" FontSize="12" Foreground="{DynamicResource PrimaryTextBrush}" />
+                                    <TextBlock Grid.Column="1" Text="43%" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource MutedTextBrush}" />
+                                </Grid>
+                                <ProgressBar Value="43" Maximum="100" MinWidth="0" Height="7" />
+                            </StackPanel>
+
+                            <Border Height="1" Background="{DynamicResource CardBorderBrush}" Margin="0,2" />
+
+                            <Grid ColumnDefinitions="*,Auto">
+                                <StackPanel>
+                                    <TextBlock Text="Canary Traffic Split" FontSize="12" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource PrimaryTextBrush}" />
+                                    <TextBlock Text="Route 35% of requests to v2.4-rc2" FontSize="11"
+                                               Foreground="{DynamicResource MutedTextBrush}" />
+                                </StackPanel>
+                                <TextBlock Grid.Column="1" Text="35%" FontSize="13" FontWeight="Bold"
+                                           Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center" />
+                            </Grid>
+                            <Slider Value="35" Minimum="0" Maximum="100" Margin="0,-6,0,0" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Release Controls -->
+                    <Border Grid.Column="1"
+                            Background="{DynamicResource CardSurfaceBrush}"
+                            BorderBrush="{DynamicResource CardBorderBrush}"
+                            BorderThickness="1" CornerRadius="10" Padding="16,14">
+                        <StackPanel Spacing="10">
+                            <TextBlock Text="Rollout Controls" FontSize="14" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource PrimaryTextBrush}" />
+
+                            <TextBox PlaceholderText="Filter service or tag..." />
+
+                            <CheckBox Content="Auto-rollback on P95 spike" IsChecked="True" FontSize="12" />
+                            <CheckBox Content="Verify Skia frame checksums" IsChecked="True" FontSize="12" />
+                            <CheckBox Content="Mirror staging traffic" IsChecked="False" FontSize="12" />
+
+                            <Border Background="{DynamicResource SubtleSurfaceBrush}" CornerRadius="8" Padding="10,8" Margin="0,4,0,0">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="Auto-Scale" FontSize="12" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource PrimaryTextBrush}" />
+                                        <TextBlock Text="Max 32 nodes" FontSize="11"
+                                                   Foreground="{DynamicResource MutedTextBrush}" />
+                                    </StackPanel>
+                                    <ToggleSwitch Grid.Column="1" IsChecked="True" OnContent="" OffContent="" />
+                                </Grid>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Border>
+</UserControl>
